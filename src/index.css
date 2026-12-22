@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #05080F;
+  --color-navy-deep: #080D18;
+  --color-navy-surface: #0C1322;
+  --color-navy-elevated: #111B30;
+  --color-gold: #D4AF37;
+  --color-gold-bright: #E8C964;
+  --color-gold-muted: #9E8128;
+  --color-gain: #22C55E;
+  --color-loss: #EF4444;
+}
+
+:root {
+  color-scheme: dark;
+  --bt-canvas: #05080F;
+  --bt-surface: #0B1220;
+  --bt-surface-hover: #101A2D;
+  --bt-border: rgba(148, 163, 184, 0.12);
+  --bt-border-gold: rgba(212, 175, 55, 0.28);
+  --bt-text: #F4F6FA;
+  --bt-text-secondary: #9CA9BE;
+  --bt-text-muted: #6C7A91;
+  --bt-gold: #D4AF37;
+  --bt-gold-bright: #E8C964;
+}
+
+html,
+body {
+  background-color: var(--bt-canvas);
+  color: var(--bt-text);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-serif-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #060A13;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.45);
+}
+
+/* Live market tick marquee */
+@keyframes bt-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.bt-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: bt-marquee 58s linear infinite;
+  will-change: transform;
+}
+
+.bt-ticker-wrapper:hover .bt-ticker-track {
+  animation-play-state: paused;
+}
+
+/* Subtle live price tick flash */
+@keyframes bt-flash-up {
+  0% {
+    background-color: rgba(34, 197, 94, 0.24);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes bt-flash-down {
+  0% {
+    background-color: rgba(239, 68, 68, 0.24);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.bt-flash-up {
+  animation: bt-flash-up 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bt-flash-down {
+  animation: bt-flash-down 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bt-ticker-track {
+    animation: none;
+  }
+  .bt-flash-up,
+  .bt-flash-down {
+    animation: none;
+  }
+}
+
+/* Institutional Markdown report styling */
+.bt-prose {
+  color: #DCE3EE;
+  font-size: 0.925rem;
+  line-height: 1.65;
+}
+.bt-prose h1,
+.bt-prose h2,
+.bt-prose h3 {
+  font-family: var(--font-serif-display);
+  color: #F4F6FA;
+  font-weight: 600;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.01em;
+}
+.bt-prose h1 { font-size: 1.35rem; }
+.bt-prose h2 { font-size: 1.15rem; color: #E8C964; }
+.bt-prose h3 { font-size: 1rem; }
+.bt-prose p { margin-bottom: 0.75rem; }
+.bt-prose ul,
+.bt-prose ol {
+  margin-bottom: 0.75rem;
+  padding-left: 1.25rem;
+}
+.bt-prose ul { list-style-type: disc; }
+.bt-prose ol { list-style-type: decimal; }
+.bt-prose li { margin-bottom: 0.3rem; }
+.bt-prose strong { color: #F4F6FA; font-weight: 600; }
+.bt-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.9rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+.bt-prose th {
+  text-align: left;
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+  color: #E8C964;
+  font-weight: 500;
+}
+.bt-prose td {
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+.bt-prose blockquote {
+  padding: 0.75rem 1rem;
+  margin: 0.9rem 0;
+  background: rgba(212, 175, 55, 0.06);
+  border: 1px solid rgba(212, 175, 55, 0.24);
+  border-radius: 6px;
+  color: #E5D49B;
+}
+.bt-prose a {
+  color: #E8C964;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

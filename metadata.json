@@ -1,0 +1,6 @@
+{
+  "name": "BANK TAKY",
+  "description": "Real-time global financial intelligence platform monitoring live markets, macroeconomics, central banks, breaking financial news, economic calendars, and AI-powered economic analysis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
